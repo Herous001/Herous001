@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | FRATE SCENT</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header>
+    <a href="/" class="brand">FRATE SCENT<span>ADMIN SECURITY GATE</span></a>
+    <nav><a href="/" class="nav-btn">Rudi Dukani</a></nav>
+</header>
+
+<section class="section" style="max-width:420px; margin:40px auto;">
+    <div style="background:#131318; border:1px solid #d4af37; padding:28px; border-radius:14px;">
+        <h2 style="font-family:'Cinzel',serif; color:#d4af37; margin-bottom:8px;">Admin Login</h2>
+        <p style="color:#a1a1aa; font-size:0.88rem; margin-bottom:18px;">Sehemu ya Mmiliki (Fraterini Shayo) pekee.</p>
+
+        {% if error %}
+            <div style="background:#3f1515; border:1px solid #ef4444; padding:10px; border-radius:6px; margin-bottom:14px;">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" required placeholder="admin">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="add-btn">Ingia Kwenye Dashibodi</button>
+        </form>
+    </div>
+</section>
+</body>
+</html>

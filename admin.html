@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | FRATE SCENT</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header>
+    <a href="/" class="brand">FRATE SCENT<span>ADMIN DASHBOARD — FRATERINI SHAYO</span></a>
+    <nav>
+        <a href="/" class="nav-btn">Tazama Duka</a>
+        <a href="/admin-logout" class="nav-btn">Toka (Logout)</a>
+    </nav>
+</header>
+
+<section class="section">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:18px; margin-bottom:28px;">
+        <div style="background:#131318; border:1px solid #d4af37; padding:20px; border-radius:12px;">
+            <span style="color:#a1a1aa; font-size:0.85rem;">Jumla ya Oda Zote</span>
+            <h2 style="color:#fff; font-size:2rem;">{{ total_orders }}</h2>
+        </div>
+        <div style="background:#131318; border:1px solid #d4af37; padding:20px; border-radius:12px;">
+            <span style="color:#a1a1aa; font-size:0.85rem;">Jumla ya Mapato (Lipa Namba 22291424)</span>
+            <h2 style="color:#f3d473; font-size:2rem;">{{ "{:,}".format(total_sales) }}/=</h2>
+        </div>
+    </div>
+
+    <h3 style="color:#d4af37; margin-bottom:14px;">Orodha ya Oda, Miamala & Location za Wateja (Dar es Salaam)</h3>
+    <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; background:#131318; border:1px solid rgba(212,175,55,0.3); font-size:0.9rem;">
+            <thead>
+                <tr style="background:#1e1e26; color:#d4af37; text-align:left;">
+                    <th style="padding:12px;">Oda</th>
+                    <th style="padding:12px;">Mteja & Simu</th>
+                    <th style="padding:12px;">Bidhaa</th>
+                    <th style="padding:12px;">Kiasi</th>
+                    <th style="padding:12px;">Muamala (22291424)</th>
+                    <th style="padding:12px;">Mtaa & GPS Location</th>
+                    <th style="padding:12px;">Hali</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for o in orders %}
+                <tr style="border-top:1px solid rgba(255,255,255,0.08);">
+                    <td style="padding:12px;"><strong>{{ o.order_code }}</strong><br><small style="color:#a1a1aa;">{{ o.created_at }}</small></td>
+                    <td style="padding:12px;">{{ o.customer_name }}<br><small>{{ o.customer_phone }}</small></td>
+                    <td style="padding:12px;">{{ o.items_summary }}</td>
+                    <td style="padding:12px; color:#f3d473;"><strong>{{ "{:,}".format(o.total_amount) }}/=</strong></td>
+                    <td style="padding:12px;">{{ o.payment_ref }}</td>
+                    <td style="padding:12px;">
+                        {{ o.delivery_area }}<br>
+                        {% if 'http' in o.gps_link %}
+                            <a href="{{ o.gps_link }}" target="_blank" style="color:#4ade80;">Fungua Ramani (GPS)</a>
+                        {% else %}
+                            <small style="color:#a1a1aa;">{{ o.gps_link }}</small>
+                        {% endif %}
+                    </td>
+                    <td style="padding:12px;">
+                        <form method="POST" action="/admin/order/{{ o.id }}/status" style="display:flex; gap:6px;">
+                            <select name="order_status" style="background:#1f1f28; color:#fff; border:1px solid #d4af37; padding:5px; border-radius:6px;">
+                                <option value="Mpya - Inasubiri Kutumwa" {% if o.order_status == 'Mpya - Inasubiri Kutumwa' %}selected{% endif %}>Mpya</option>
+                                <option value="Ipo Njiani (Delivery)" {% if o.order_status == 'Ipo Njiani (Delivery)' %}selected{% endif %}>Ipo Njiani</option>
+                                <option value="Imekamilika (Delivered)" {% if o.order_status == 'Imekamilika (Delivered)' %}selected{% endif %}>Imekamilika</option>
+                            </select>
+                            <button type="submit" style="background:#d4af37; color:#000; border:none; padding:5px 8px; border-radius:6px; font-weight:700; cursor:pointer;">OK</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="7" style="padding:20px; text-align:center; color:#a1a1aa;">Bado hakuna oda iliyoingia.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

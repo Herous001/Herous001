@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRATE SCENT | Expensive Smell — Dar es Salaam</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="ticker-wrap">
+    <div class="ticker-move">
+        WELCOME FOR ORDER &nbsp;✦&nbsp; FRATE SCENT — EXPENSIVE SMELL &nbsp;✦&nbsp; FREE DELIVERY NDANI YA DAR ES SALAAM &nbsp;✦&nbsp; TUNAPATIKANA MASAA 24 (24/7) &nbsp;✦&nbsp; LIPA NAMBA: 22291424 (FRATERINI SHAYO) &nbsp;✦&nbsp; WELCOME FOR ORDER!
+    </div>
+</div>
+
+<header>
+    <a href="/" class="brand">
+        FRATE SCENT
+        <span>EXPENSIVE SMELL • DAR ES SALAAM</span>
+    </a>
+    <nav>
+        {% if customer %}
+            <a href="/customer/orders" class="nav-btn">Oda Zangu ({{ customer.name }})</a>
+            <a href="/customer/logout" class="nav-btn">Toka</a>
+        {% else %}
+            <a href="/customer/auth" class="nav-btn">Customer Login / Oda Zangu</a>
+        {% endif %}
+        <button class="cart-btn" onclick="openCart()">Kikapu (<span id="cart-count">0</span>)</button>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <div class="hero-badge">FREE DELIVERY NDANI YA DAR ES SALAAM • 24/7</div>
+        <h1>Harufu ya Kifahari <span>Inayovutia</span> Kila Wakati</h1>
+        <p>
+            Karibu <strong>FRATE SCENT</strong> — tunakuletea manukato halisi yenye harufu ya kipekee na ya kudumu kwa ujazo wa <strong>10mls, 20mls, na 30mls</strong> popote ulipo Dar es Salaam bila gharama ya usafiri.
+        </p>
+        <div class="hero-highlights">
+            <div class="pill">10mls — <strong>5,000/=</strong></div>
+            <div class="pill">20mls — <strong>10,000/=</strong></div>
+            <div class="pill">30mls — <strong>15,000/=</strong></div>
+        </div>
+        <a href="#products" class="cart-btn" style="text-decoration:none; display:inline-block; padding:12px 24px;">Chagua Perfume Sasa</a>
+    </div>
+
+    <div class="hero-slider">
+        <img src="/static/images/frate_hero.png" class="active" alt="Frate Scents Gentlemen Givenchy">
+        <img src="/static/images/frate_30ml.png" alt="Frate Scents Dior Sauvage 30ml">
+        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80" alt="Luxury Perfume Collection">
+    </div>
+</section>
+
+<section class="section" id="products">
+    <h2 class="section-title">Chagua Ujazo wa Perfume Yako</h2>
+    <p class="section-sub">Kila chupa imeandaliwa kulingana na ujazo wake — chagua aina ya harufu unayopenda na uweke kwenye kikapu</p>
+
+    <div class="products-grid">
+        {% for p in products %}
+        <div class="product-card">
+            <div class="card-slider">
+                <span class="size-tag">{{ p.size_label }}</span>
+                {% set imgs = p.images_json | replace('[','') | replace(']','') | replace('"','') %}
+                {% for img_url in imgs.split(',') %}
+                    <img src="{{ img_url.strip() }}" class="{% if loop.first %}active{% endif %}" alt="{{ p.name }}">
+                {% endfor %}
+            </div>
+            <div class="card-body">
+                <h3>{{ p.name }}</h3>
+                <div class="price">{{ "{:,}".format(p.price) }}/=</div>
+                <p>{{ p.description }}</p>
+
+                <label style="font-size:0.82rem; color:#a1a1aa; margin-bottom:4px;">Chagua Harufu (Scent):</label>
+                <select id="scent-{{ p.id }}" class="scent-select">
+                    <option value="Dior Sauvage">Dior Sauvage</option>
+                    <option value="Gentlemen Givenchy">Gentlemen Givenchy</option>
+                    <option value="Creed Aventus">Creed Aventus</option>
+                    <option value="Baccarat Rouge 540">Baccarat Rouge 540</option>
+                    <option value="Vanilla & Oud">Vanilla & Oud</option>
+                </select>
+
+                <button class="add-btn" onclick="addToCart({{ p.id }}, '{{ p.name }}', {{ p.price }}, 'scent-{{ p.id }}')">
+                    + Weka Kwenye Kikapu ({{ "{:,}".format(p.price) }}/=)
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<div class="modal-backdrop" id="cart-modal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 style="color:#d4af37;">Kikapu & Malipo — FRATE SCENT</h3>
+            <button class="close-btn" onclick="closeCart()">&times;</button>
+        </div>
+
+        <div id="cart-items">
+            <p style="color:#a1a1aa;">Kikapu chako hakina perfume bado.</p>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:14px; font-size:1.15rem;">
+            <span>Jumla ya Kulipa (Free Delivery Dar):</span>
+            <strong id="cart-total" style="color:#f3d473;">0/=</strong>
+        </div>
+
+        <div id="checkout-section">
+            <div class="lipa-box">
+                <div style="font-size:0.88rem; margin-bottom:4px;">Fanya Malipo Kwanza Kupitia:</div>
+                <strong>LIPA NAMBA: 22291424</strong><br>
+                <span>Jina: <strong>Fraterini Shayo</strong></span>
+                <p style="font-size:0.8rem; color:#d4d4d8; margin-top:6px;">
+                    *Baada ya kulipa na kujaza taarifa hapa chini, kitufe cha WhatsApp (0764 446 513) kitafunguka moja kwa moja pamoja na location yako.
+                </p>
+            </div>
+
+            <form onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label>Jina Lako Kamili</label>
+                    <input type="text" id="cust-name" value="{{ customer.name if customer else '' }}" required placeholder="Mfano: Juma Hassan">
+                </div>
+                <div class="form-group">
+                    <label>Namba Yako ya Simu</label>
+                    <input type="tel" id="cust-phone" value="{{ customer.phone if customer else '' }}" required placeholder="07XXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label>Eneo Ulipo Ndani ya Dar es Salaam (Free Delivery)</label>
+                    <input type="text" id="cust-area" required placeholder="Mfano: Sinza Mori, Kinondoni, Kariakoo, Mbezi...">
+                </div>
+                <div class="form-group">
+                    <button type="button" class="gps-btn" onclick="captureGPS()">Bonyeza Kunasa GPS Location Yako Sasa</button>
+                    <div id="gps-status" style="font-size:0.8rem; color:#a1a1aa;"></div>
+                </div>
+                <div class="form-group">
+                    <label>Namba ya Muamala / Jina Lililolipia (Lipa Namba 22291424)</label>
+                    <input type="text" id="pay-ref" required placeholder="Mfano: 8GH45K9L au Jina lako la M-Pesa/TigoPesa">
+                </div>
+                <button type="submit" class="add-btn">Thibitisha Malipo & Fungua WhatsApp</button>
+            </form>
+        </div>
+
+        <div id="payment-success-box" style="display:none; margin-top:16px; padding:16px; background:#102218; border:1px solid #25D366; border-radius:10px;"></div>
+    </div>
+</div>
+
+<footer>
+    <p><strong>FRATE SCENT</strong> — Expensive Smell | Free Delivery Dar es Salaam (24/7)</p>
+    <p style="margin-top:6px;">Lipa Namba: <strong>22291424</strong> (Fraterini Shayo) • Huduma kwa Wateja: 0764 446 513 (Inafunguka baada ya malipo)</p>
+    <p style="margin-top:10px;"><a href="/admin-login">Admin Portal</a></p>
+</footer>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

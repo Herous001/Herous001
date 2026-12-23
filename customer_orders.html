@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oda Zangu | FRATE SCENT</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header>
+    <a href="/" class="brand">FRATE SCENT<span>ODA ZA {{ customer_name }}</span></a>
+    <nav>
+        <a href="/" class="nav-btn">Agiza Tena</a>
+        <a href="/customer/logout" class="nav-btn">Toka</a>
+    </nav>
+</header>
+
+<section class="section">
+    <h2 class="section-title">Historia ya Oda Zako ({{ phone }})</h2>
+    <div style="overflow-x:auto; margin-top:20px;">
+        <table style="width:100%; border-collapse:collapse; background:#131318; border:1px solid rgba(212,175,55,0.3);">
+            <thead>
+                <tr style="background:#1e1e26; color:#d4af37; text-align:left;">
+                    <th style="padding:12px;">Kod ya Oda</th>
+                    <th style="padding:12px;">Perfume Ulizoagiza</th>
+                    <th style="padding:12px;">Kiasi</th>
+                    <th style="padding:12px;">Eneo (Dar)</th>
+                    <th style="padding:12px;">Hali ya Oda</th>
+                    <th style="padding:12px;">Tarehe</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for o in orders %}
+                <tr style="border-top:1px solid rgba(255,255,255,0.08);">
+                    <td style="padding:12px;"><strong>{{ o.order_code }}</strong></td>
+                    <td style="padding:12px;">{{ o.items_summary }}</td>
+                    <td style="padding:12px; color:#f3d473;">{{ "{:,}".format(o.total_amount) }}/=</td>
+                    <td style="padding:12px;">{{ o.delivery_area }}</td>
+                    <td style="padding:12px;">{{ o.order_status }}</td>
+                    <td style="padding:12px;">{{ o.created_at }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" style="padding:18px; text-align:center; color:#a1a1aa;">Huna oda iliyorekodiwa kwa namba hii bado.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>
